@@ -29,6 +29,29 @@ e.g. you have 6GB VRAM then a GGUF with less than 8GB size (r.g. 7.4GB) will be 
 
 All Benchmarks on Torch 2.7.1, Sage-Attention 2.2. RTX 5060ti
 
+## Qwen Edit 2509
+
+This section details the files for a Qwen Image Edit workflow using the Nunchaku model.
+
+**Notes:**
+- You only need to download one of the two `GETBLOB` models below (they are the main model files):
+  - `svdq-int4...`: For non-Blackwell GPUs (e.g., RTX 40-series and older).
+  - `svdq-fp4...`: Optimized for Blackwell GPUs (e.g., RTX 50-series).
+- The `REQFILE` entries point to Python dependency files.
+- `reqinsightface.txt` is specifically to fix a bug on Windows with Python 3.13.
+
+Action  | link                                                                                                                                  | save to
+---     |---                                                                                                                                    | ---
+GETFILE | https://raw.githubusercontent.com/nunchaku-tech/ComfyUI-nunchaku/refs/heads/main/example_workflows/nunchaku-qwen-image-edit-2509.json | ComfyUI/user/default/workflows/
+REQFILE | https://raw.githubusercontent.com/loscrossos/lib_compileguides/refs/heads/main/reqfiles/req_lib_nunchaku130_torch2100.txt             |
+GETBLOB | https://huggingface.co/nunchaku-tech/nunchaku-qwen-image-edit-2509/resolve/main/svdq-int4_r128-qwen-image-edit-2509.safetensors       | ComfyUI/models/unet
+GETBLOB | https://huggingface.co/nunchaku-tech/nunchaku-qwen-image-edit-2509/resolve/main/svdq-fp4_r128-qwen-image-edit-2509.safetensors        | ComfyUI/models/unet
+GETBLOB | https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors      | ComfyUI/models/text_encoders
+GETBLOB | https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors                           | ComfyUI/models/vae
+REQFILE | https://raw.githubusercontent.com/loscrossos/lib_compileguides/refs/heads/main/reqfiles/reqinsightface.txt                            |
+CLONEIT | https://github.com/nunchaku-tech/ComfyUI-nunchaku                                                                                     | ComfyUI/custom_nodes
+REQSCAN | ComfyUI/custom_nodes                                                                                                                  |
+
 ## Flux Krea Dev
 
 Krea has also a comfy workflow. here is a variation with GGUF instead.
